@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rushabh Shah | Industrial Engineering, Purdue</title>
+<meta name="description" content="Purdue industrial engineering junior. I find where processes go wrong, and test how to fix them.">
+<meta property="og:title" content="Rushabh Shah">
+<meta property="og:description" content="I find where processes go wrong, and test how to fix them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rushabhshah14339.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317212b'/%3E%3Cpath d='M16 7l9 5-9 5-9-5z' fill='%23ff6a2b'/%3E%3Cpath d='M7 14l9 5 9-5v5l-9 5-9-5z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#e9edf0;--ink:#17212b;--mute:#4d5b68;--line:#c5ced6;--hot:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+header b{font-size:18px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--hot)}a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:700;max-width:15ch;margin:28px 0 18px;text-wrap:balance}
+.sub{max-width:54ch;color:var(--mute);font-size:19px;margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--hot);color:#fff}
+.hero{position:relative;min-height:600px;padding-bottom:40px}.hero>*{position:relative;z-index:1}
+.hero canvas{position:absolute;z-index:0;top:-70px;left:36%;width:calc(50vw + 14%);max-width:900px;height:680px;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+html{overflow-x:clip}
+section{border-top:1px solid var(--line);padding:40px 0 56px}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}
+article{display:grid;grid-template-columns:170px 1fr;gap:4px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+article strong{font-size:40px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+h3{font-size:20px;margin:0 0 4px}article p{margin:0;color:var(--mute);max-width:60ch}
+footer{padding:0 0 48px;color:var(--mute)}
+@media(max-width:900px){.hero{min-height:0;padding:0}.hero canvas{position:static;width:calc(100% + 48px);margin:0 -24px;height:330px}}
+@media(max-width:640px){article{grid-template-columns:1fr}h1{margin-top:12px}}
+</style>
+</head>
+<body><div class="w">
+<header><b>Rushabh Shah</b><a href="https://www.linkedin.com/in/rushabh-shah-369a22272/">LinkedIn</a></header>
+<main>
+<div class="hero">
+<h1>I find where processes go wrong, and test how to fix them.</h1>
+<p class="sub">Industrial engineering junior at Purdue with a statistics minor. Looking for a Summer 2027 internship.</p>
+<a class="btn" href="https://www.linkedin.com/in/rushabh-shah-369a22272/">Message me on LinkedIn</a>
+<canvas id="c" role="img" aria-label="Boxes move along a production line. A faulty orange one is spotted at the inspection gate and taken off the line."></canvas>
+</div>
+<section>
+<h2>Recent projects</h2>
+<article><strong>31 to 7</strong><div><h3>Catching process drift sooner</h3><p>Median samples needed to notice a small shift, using an EWMA chart instead of a Shewhart chart. Simulated data.</p></div></article>
+<article><strong>95.5%</strong><div><h3>Reading wafer defect patterns</h3><p>Accuracy of a model that sorts defective wafer maps into 8 known patterns, tested on 5,104 public maps from lots it had never seen.</p></div></article>
+<article><strong>21.6%</strong><div><h3>Planning cheaper delivery routes</h3><p>Lower modeled cost than a simple routing method, with all 50 customers served on time on each of 5 synthetic days.</p></div></article>
+</section>
+</main>
+<footer>More projects and interactive demos are on the way.</footer>
+</div>
+<script>
+(()=>{const c=document.getElementById('c'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,S,ox,oy,on=true,raf=0,t0=performance.now();
+const P=(a,b,z=0)=>[ox+(a-b)*.92*S,oy+(a+b)*.40*S-z*S];
+const poly=(p,f)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle=f;x.fill()};
+function box(a,b,z,w,d,h,col){const[t,l,r]=col;
+ poly([P(a,b+d,z),P(a+w,b+d,z),P(a+w,b+d,z+h),P(a,b+d,z+h)],l);
+ poly([P(a+w,b,z),P(a+w,b+d,z),P(a+w,b+d,z+h),P(a+w,b,z+h)],r);
+ poly([P(a,b,z+h),P(a+w,b,z+h),P(a+w,b+d,z+h),P(a,b+d,z+h)],t)}
+const G=['#fbfcfd','#c3cdd6','#a3b0bc'],D=['#3a4958','#243140','#17212b'],O=['#ff8a4f','#ee5c1c','#c2410c'],B=['#d3dbe2','#aebac5','#94a2af'];
+function size(){const r=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+ S=Math.min(W/9.5,H/7.4);ox=W*.5;oy=H*.46}
+const ease=v=>v<0?0:v>1?1:v*v*(3-2*v);
+// The line runs along a, from -7 to 7. Every 5th part is faulty: revealed at the gate (a=0), pushed off at a=2.4.
+function draw(t){x.clearRect(0,0,W,H);
+ const gap=1.75,n=20,sp=.85,len=n*gap,L=-12;
+ box(-12,-.6,-.3,24,1.2,.3,B);
+ for(let i=0;i<48;i++){const a=-12+((i*.5+t*sp)%24);const p=P(a,-.6),q=P(a,.6);x.strokeStyle='rgba(23,33,43,.13)';x.lineWidth=1;x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}
+ const parts=[];for(let i=0;i<n;i++){const a=L+((i*gap+t*sp)%len);if(a>12)continue;parts.push([a,i%5===2])}
+ parts.sort((p,q)=>p[0]-q[0]);
+ box(2.1,1.9,-.3,1.7,1.7,.3,B);
+ const beam=parts.some(p=>p[1]&&p[0]>-.55&&p[0]<.9);
+ let gate=false;const drawGate=()=>{box(-.12,.78,-.3,.24,.24,2.1,D);box(-.12,-1.02,1.8,.24,2.04,.24,beam?O:D);gate=true};
+ box(-.12,-1.02,-.3,.24,.24,2.1,D);
+ const off=[];
+ for(const[a,bad]of parts){if(!gate&&a>-.1)drawGate();
+  if(bad&&a>2.4){off.push(a);continue}
+  box(a-.4,-.4,0,.8,.8,.62,bad&&a>-.2?O:G)}
+ if(!gate)drawGate();
+ for(const a of off){const k=(a-2.4)/sp,e=ease(k/1.1),f=ease((k-2.6)/.8);if(f>=1)continue;x.globalAlpha=1-f;box(2,-.4+e*2.75,0,.8,.8,.62,O);x.globalAlpha=1}
+}
+function loop(now){draw((now-t0)/1000);raf=on&&!still.matches?requestAnimationFrame(loop):0}
+function go(){cancelAnimationFrame(raf);raf=0;if(still.matches)draw(3.1);else if(on)raf=requestAnimationFrame(loop)}
+new ResizeObserver(()=>{size();if(!raf)draw(3.1)}).observe(c);
+new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(c);still.addEventListener('change',go);size();go()})();
+</script>
+</body></html>
